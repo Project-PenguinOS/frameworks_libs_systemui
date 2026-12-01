@@ -98,6 +98,19 @@ class ThemedIconDelegate(
         @JvmStatic
         fun getColors(context: Context): ColorList {
             val res = context.resources
+            // The user picked colors: they win over the Nothing palette too.
+            if (ThemedIconSettings.isThemedIconsEnabled(context)) {
+                val bg = ThemedIconSettings.getBackgroundColor(context)
+                val fg = ThemedIconSettings.getForegroundColor(context)
+                return ColorList(
+                    iconBackgroundColor = bg,
+                    iconForegroundColor = fg,
+                    iconAdaptiveBackgroundColor =
+                        ThemedIconSettings.getAdaptiveBackgroundColor(context),
+                    badgeBackgroundColor = bg,
+                    badgeForegroundColor = fg,
+                )
+            }
             if (useNosThemedIcons(context)) {
                 val night =
                     (res.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
@@ -116,18 +129,6 @@ class ThemedIconDelegate(
                     iconBackgroundColor = bg,
                     iconForegroundColor = fg,
                     iconAdaptiveBackgroundColor = bg,
-                    badgeBackgroundColor = bg,
-                    badgeForegroundColor = fg,
-                )
-            }
-            if (ThemedIconSettings.isThemedIconsEnabled(context)) {
-                val bg = ThemedIconSettings.getBackgroundColor(context)
-                val fg = ThemedIconSettings.getForegroundColor(context)
-                return ColorList(
-                    iconBackgroundColor = bg,
-                    iconForegroundColor = fg,
-                    iconAdaptiveBackgroundColor =
-                        ThemedIconSettings.getAdaptiveBackgroundColor(context),
                     badgeBackgroundColor = bg,
                     badgeForegroundColor = fg,
                 )
