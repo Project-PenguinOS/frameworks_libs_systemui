@@ -30,4 +30,7 @@
 
     <!-- Yellow 600, used for highlighting "important" conversations in settings & notifications -->
     <color name="important_conversation">#f9ab00</color>
+    <color name="ax_themed_icon_color">#ff3d5a80</color>
+    <color name="ax_themed_icon_background_color">#fff4f4f4</color>
+    <color name="ax_themed_icon_adaptive_background_color">#ff6b8cb4</color>
 </resources>

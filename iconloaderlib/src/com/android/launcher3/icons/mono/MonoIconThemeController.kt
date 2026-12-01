@@ -38,6 +38,7 @@ import android.os.Build
 import com.android.launcher3.BadgeProvider
 import com.android.launcher3.Flags
 import com.android.launcher3.icons.BaseIconFactory
+import com.android.launcher3.icons.ThemedIconSettings
 import com.android.launcher3.icons.BitmapInfo
 import com.android.launcher3.icons.ClockDrawableWrapper.ClockAnimationInfo
 import com.android.launcher3.icons.IconThemeController
@@ -81,8 +82,10 @@ class MonoIconThemeController(
 
         val mono = icon.monochrome
         if (mono != null) {
+            val inset = ThemedIconSettings.getIconInsetFraction(factory.context)
             return MonoThemedBitmap(
-                InsetDrawable(mono, -getExtraInsetFraction()).toAlphaBitmap(factory.iconBitmapSize),
+                InsetDrawable(mono, inset - getExtraInsetFraction())
+                    .toAlphaBitmap(factory.iconBitmapSize),
                 colorProvider,
             )
         }
@@ -90,8 +93,10 @@ class MonoIconThemeController(
         if (Flags.forceMonochromeAppIcons() && shouldForceThemeIcon) {
             val monoFactory = MonochromeIconFactory(info.icon.width)
             val wrappedIcon = monoFactory.wrap(icon)
+            val inset = ThemedIconSettings.getIconInsetFraction(factory.context)
             return MonoThemedBitmap(
-                wrappedIcon.toAlphaBitmap(factory.iconBitmapSize),
+                (if (inset > 0f) InsetDrawable(wrappedIcon, inset) else wrappedIcon)
+                    .toAlphaBitmap(factory.iconBitmapSize),
                 colorProvider,
                 monoFactory.luminanceDiff,
             )
@@ -150,10 +155,11 @@ class MonoIconThemeController(
         originalIcon.mutate()
         originalIcon.monochrome?.let {
             val colors = colorProvider(context)
-            it.setTint(colors.iconForegroundColor)
+            val mono = InsetDrawable(it.mutate(), ThemedIconSettings.getIconInsetFraction(context))
+            mono.setTint(colors.iconForegroundColor)
             return@createThemedAdaptiveIcon AdaptiveIconDrawable(
                 ColorDrawable(colors.iconBackgroundColor),
-                it,
+                mono,
             )
         }
 

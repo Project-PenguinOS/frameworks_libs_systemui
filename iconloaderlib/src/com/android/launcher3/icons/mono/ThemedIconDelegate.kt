@@ -26,6 +26,7 @@ import android.graphics.Rect
 import com.android.launcher3.icons.BitmapInfo
 import com.android.launcher3.icons.FastBitmapDrawable
 import com.android.launcher3.icons.FastBitmapDrawableDelegate
+import com.android.launcher3.icons.ThemedIconSettings
 import com.android.launcher3.icons.FastBitmapDrawableDelegate.DelegateFactory
 import com.android.launcher3.icons.GraphicsUtils.getColorMultipliedFilter
 import com.android.launcher3.icons.GraphicsUtils.resizeToContentSize
@@ -115,6 +116,18 @@ class ThemedIconDelegate(
                     iconBackgroundColor = bg,
                     iconForegroundColor = fg,
                     iconAdaptiveBackgroundColor = bg,
+                    badgeBackgroundColor = bg,
+                    badgeForegroundColor = fg,
+                )
+            }
+            if (ThemedIconSettings.isThemedIconsEnabled(context)) {
+                val bg = ThemedIconSettings.getBackgroundColor(context)
+                val fg = ThemedIconSettings.getForegroundColor(context)
+                return ColorList(
+                    iconBackgroundColor = bg,
+                    iconForegroundColor = fg,
+                    iconAdaptiveBackgroundColor =
+                        ThemedIconSettings.getAdaptiveBackgroundColor(context),
                     badgeBackgroundColor = bg,
                     badgeForegroundColor = fg,
                 )
