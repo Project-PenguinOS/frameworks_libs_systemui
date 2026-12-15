@@ -178,7 +178,8 @@ public class DynamicColors {
                         DynamicColor token = new DynamicColor(
                                 /* name= */ tokenName,
                                 /* palette= */ paletteExtractor,
-                                /* tone= */ (s) -> (double) ((1000.0f - shade) / 10f) * lFactor,
+                                /* tone= */ (s) -> (double) ((1000.0f - shade) / 10f)
+                                        * (shade == 0 || shade == 1000 ? 1f : lFactor),
                                 /* isBackground= */ true,
                                 /* chromaMultiplier */ (s) -> (double) cFactor,
                                 /* background= */ null,
