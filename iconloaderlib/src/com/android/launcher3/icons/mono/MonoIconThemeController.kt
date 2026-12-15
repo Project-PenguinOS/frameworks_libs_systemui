@@ -154,7 +154,11 @@ class MonoIconThemeController(
 
         originalIcon.mutate()
         originalIcon.monochrome?.let {
-            val colors = colorProvider(context)
+            // The same colors as the icon on the home screen, which adapts them to the app's icon;
+            // otherwise the icon flashes in other colors as an app closes into it.
+            val colors =
+                (info?.themedBitmap as? MonoThemedBitmap)?.getUpdatedColors(context)
+                    ?: colorProvider(context)
             val mono = InsetDrawable(it.mutate(), ThemedIconSettings.getIconInsetFraction(context))
             mono.setTint(colors.iconForegroundColor)
             return@createThemedAdaptiveIcon AdaptiveIconDrawable(
