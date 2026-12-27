@@ -33,6 +33,7 @@ data class IconShape(
     @JvmField val shadowLayer: Bitmap,
     /** Renderer for customizing how shapes are drawn to canvas */
     @JvmField val shapeRenderer: ShapeRenderer = PathRenderer(path),
+    @JvmField val rim: IconRim? = null,
 ) {
     companion object {
         private const val DEFAULT_PATH_SIZE = 100

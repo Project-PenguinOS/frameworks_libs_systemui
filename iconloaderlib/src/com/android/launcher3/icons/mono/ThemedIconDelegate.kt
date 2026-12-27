@@ -76,6 +76,7 @@ class ThemedIconDelegate(
             } else {
                 drawBitmap(monoIcon, null, shapeBounds, monoPaint)
             }
+            iconShape.rim?.draw(this, paint.alpha)
         }
     }
 

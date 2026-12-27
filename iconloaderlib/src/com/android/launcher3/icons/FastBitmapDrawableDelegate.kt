@@ -134,6 +134,7 @@ interface FastBitmapDrawableDelegate {
                 paint.shader = shader
                 iconShape.shapeRenderer.render(this, paint)
                 paint.shader = null
+                iconShape.rim?.draw(this, paint.alpha)
             }
         }
     }
